@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#7b2d8b">
+<title>ВБ · Адвент-календарь — попробуй выиграть приз</title>
+<meta name="description" content="Адвент-календарь ВБ! Испытай удачу и узнай, какие подарки могут попасться внутри.">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
+:root{
+  --pk1:#fdf5ff;--pk2:#f0d9f7;--pk3:#d9a8ed;--pk4:#9c27b0;--pk5:#7b2d8b;--pk6:#5a1e6e;
+  --accent:#9c27b0;--accent-light:#fdf5ff;--gold:#ffd700;
+  --bg:#faf5fc;--text:#1a0a2e;--text2:#3d1060;--muted:#8a5a9e;
+  --border:rgba(156,39,176,0.15);--border2:rgba(156,39,176,0.28);
+  --shadow:0 4px 24px rgba(156,39,176,0.10);
+  --grad:linear-gradient(135deg,#9c27b0 0%,#7b2d8b 100%);
+  --safe-bottom:env(safe-area-inset-bottom,0px);
+}
+body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+.ticker-wrap{position:fixed;top:0;left:0;right:0;z-index:100;background:var(--pk6);overflow:hidden;height:26px}
+.ticker{display:flex;align-items:center;height:100%;width:max-content;animation:tScroll 160s linear infinite}
+.ti{white-space:nowrap;padding:0 16px;font-size:.62rem;color:rgba(255,255,255,0.88);display:flex;align-items:center;gap:6px}
+.tdot{width:4px;height:4px;border-radius:50%;background:var(--pk3);animation:dPulse 1.8s infinite;flex-shrink:0}
+.twin{color:var(--pk2);font-weight:700}.tprize{color:var(--gold);font-weight:700}
+.ti-jackpot{background:linear-gradient(90deg,rgba(255,215,0,.18),rgba(156,39,176,.12))}
+.tjackpot-badge{display:inline-flex;align-items:center;background:linear-gradient(135deg,#ffd700,#f5a623);color:#3d1060;font-family:'Unbounded',sans-serif;font-size:.62rem;font-weight:900;padding:0 7px;border-radius:0;letter-spacing:.04em;margin-right:5px;height:26px;white-space:nowrap}
+.tprize-jackpot{color:#ffd700 !important;font-weight:900 !important;text-shadow:0 0 8px rgba(255,215,0,.6)}
+@keyframes tScroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+@keyframes dPulse{0%,100%{opacity:1}50%{opacity:.2}}
+nav{position:sticky;top:26px;z-index:90;background:rgba(255,255,255,0.98);backdrop-filter:blur(20px);border-bottom:1px solid var(--border2);display:flex;align-items:center;justify-content:space-between;padding:10px 14px;box-shadow:0 2px 10px rgba(156,39,176,0.07)}
+.logo{font-family:'Unbounded',sans-serif;font-weight:900;font-size:.8rem;color:var(--pk5);flex-shrink:0;white-space:nowrap}
+.logo span{color:var(--pk5)}
+.nav-links{display:flex;gap:2px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-left:6px}
+.nav-links::-webkit-scrollbar{display:none}
+.nl{padding:6px 10px;border-radius:16px;font-size:.66rem;font-weight:700;color:var(--muted);text-decoration:none;border:1.5px solid transparent;white-space:nowrap;flex-shrink:0}
+.nl.active{background:var(--accent-light);color:var(--pk5);border-color:var(--border2)}
+.hero{position:relative;z-index:1;text-align:center;padding:24px 16px 16px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap}
+.hero .logo-side{flex:0 0 80px;display:flex;justify-content:center;align-items:center;pointer-events:none}
+.hero .logo-side .box-icon{font-size:4rem;filter:drop-shadow(0 4px 12px rgba(156,39,176,0.3));animation:floatBox 3s ease-in-out infinite}
+@keyframes floatBox{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-8px) rotate(3deg)}}
+.hero .hero-center{flex:1;min-width:200px;padding:0 10px}
+.badge{display:inline-flex;align-items:center;gap:5px;background:var(--accent-light);border:1.5px solid var(--border2);border-radius:22px;padding:5px 12px;font-size:.67rem;color:var(--pk5);margin-bottom:12px;font-weight:800}
+.hero h1{font-family:'Unbounded',sans-serif;font-size:1.45rem;font-weight:900;line-height:1.2;margin-bottom:9px;color:var(--text)}
+.gr{background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-sub{font-size:.82rem;color:var(--muted);line-height:1.65;padding:0 8px}
+@media(max-width:600px){.hero .logo-side{flex:0 0 50px}.hero .logo-side .box-icon{font-size:2.8rem}}
+@media(max-width:400px){.hero .logo-side{display:none}}
+.form-sec{position:relative;z-index:1;padding:12px 14px 24px}
+.form-card{background:#fff;border:1.5px solid var(--border2);border-radius:20px;padding:20px 15px;box-shadow:0 6px 32px rgba(156,39,176,0.11)}
+.ft{font-family:'Unbounded',sans-serif;font-size:.88rem;font-weight:700;margin-bottom:3px;text-align:center;color:var(--text)}
+.fs{color:var(--muted);font-size:.75rem;text-align:center;margin-bottom:16px}
+.fg{margin-bottom:11px}
+label{display:block;font-size:.64rem;font-weight:800;color:var(--muted);margin-bottom:4px;letter-spacing:.04em;text-transform:uppercase}
+input,select{width:100%;padding:13px 13px;background:var(--pk1);border:1.5px solid var(--border2);border-radius:11px;color:var(--text);font-family:'Nunito',sans-serif;font-size:16px;outline:none;transition:border .2s,background .2s;-webkit-appearance:none;appearance:none}
+input::placeholder{color:rgba(138,90,158,0.4);font-size:.88rem}
+input:focus,select:focus{border-color:var(--pk4);background:#fff;box-shadow:0 0 0 3px rgba(156,39,176,0.09)}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' vieВБox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23b06090' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center;padding-right:36px}
+select option{background:#fff;color:var(--text)}
+.btn-sub{width:100%;padding:15px;background:var(--grad);border:none;border-radius:13px;color:white;font-family:'Unbounded',sans-serif;font-weight:700;font-size:.8rem;cursor:pointer;margin-top:6px;box-shadow:0 5px 20px rgba(156,39,176,0.28);-webkit-appearance:none;touch-action:manipulation;letter-spacing:.01em}
+.btn-sub:active{transform:scale(.97)}
+.succ{display:none;text-align:center;padding:6px 0}
+.succ .se{font-size:2.6rem;margin-bottom:8px;display:block}
+.succ h3{font-family:'Unbounded',sans-serif;font-size:.9rem;margin-bottom:4px;color:var(--text)}
+.succ p{color:var(--muted);font-size:.76rem;margin-bottom:16px}
+.choice-row{display:flex;justify-content:center;gap:10px}
+.choice-btn{display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 26px;border:2px solid var(--border2);border-radius:16px;background:var(--pk1);text-decoration:none;font-family:'Unbounded',sans-serif;font-weight:700;font-size:.75rem;color:var(--pk5);line-height:1.35;text-align:center;touch-action:manipulation}
+.choice-btn:active{transform:scale(.95)}
+.choice-btn .ci{font-size:2.2rem}
+.prizes-sec{position:relative;z-index:1;padding:20px 14px 30px}
+.sl{font-family:'Unbounded',sans-serif;font-size:1rem;font-weight:700;margin-bottom:4px;color:var(--text);text-align:center}
+.ss{color:var(--muted);font-size:.77rem;text-align:center;margin-bottom:16px}
+.prizes-grid{display:grid;grid-template-columns:1fr;gap:12px;max-width:500px;margin:0 auto}
+.prize-col{background:#fff;border:1.5px solid var(--border2);border-radius:18px;padding:16px 13px;box-shadow:var(--shadow)}
+.prize-col-head{text-align:center;margin-bottom:12px;padding-bottom:11px;border-bottom:1px dashed var(--border2)}
+.prize-col-icon{font-size:1.9rem;margin-bottom:4px}
+.prize-col-title{font-family:'Unbounded',sans-serif;font-size:.78rem;font-weight:900;color:var(--text);margin-bottom:2px}
+.prize-col-sub{font-size:.67rem;color:var(--muted)}
+.pcol-badge{display:inline-block;border-radius:10px;padding:2px 10px;font-size:.6rem;font-weight:700;margin-top:4px}
+.badge-pin{background:#fdf5ff;color:#7b2d8b;border:1px solid #d9a8ed}
+.chip-list{display:flex;flex-direction:column;gap:7px}
+.chip{display:flex;align-items:center;gap:9px;background:var(--pk1);border:1.5px solid var(--border2);border-radius:12px;padding:10px 11px;transition:all .2s}
+.chip:hover{background:#fff;border-color:var(--pk4)}
+.chi{font-size:1.4rem;flex-shrink:0;width:28px;text-align:center}
+.chip-info{flex:1;min-width:0}
+.chn{font-weight:700;font-size:.77rem;color:var(--text);line-height:1.2}
+.chv{font-size:.63rem;color:var(--muted);margin-top:1px}
+.chip-tag{font-size:.58rem;font-weight:700;padding:2px 7px;border-radius:7px;white-space:nowrap;flex-shrink:0}
+.tag-prize{background:var(--grad);color:#fff}
+.tag-common{background:#e0e0e0;color:#555}
+.chip-prob{font-size:.58rem;font-weight:700;color:var(--muted);padding:2px 6px;border-radius:7px;background:var(--pk1);border:1px solid var(--border);white-space:nowrap;flex-shrink:0}
+.rev-preview{position:relative;z-index:1;padding:0 14px 12px}
+.rev-grid{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.rc{background:#fff;border:1.5px solid var(--border);border-radius:15px;padding:13px 12px;box-shadow:var(--shadow)}
+.rstar{color:var(--gold);font-size:.74rem;letter-spacing:1px;margin-bottom:2px}
+.rname{font-weight:700;font-size:.82rem;color:var(--text)}
+.rmeta{font-size:.64rem;color:var(--muted);margin-bottom:5px}
+.rbadge{display:inline-flex;align-items:center;gap:3px;background:var(--accent-light);border:1px solid var(--border2);border-radius:10px;padding:2px 8px;font-size:.61rem;color:var(--pk5);font-weight:700;margin-bottom:5px}
+.rtext{color:var(--text2);font-size:.78rem;line-height:1.6}
+.rev-cta{text-align:center;padding:12px 16px 40px}
+.btn-all-rev{display:inline-flex;align-items:center;gap:7px;padding:13px 26px;background:var(--grad);border:none;border-radius:24px;color:white;font-family:'Unbounded',sans-serif;font-weight:700;font-size:.75rem;text-decoration:none;box-shadow:0 5px 20px rgba(156,39,176,0.25);touch-action:manipulation}
+.btn-all-rev:active{transform:scale(.97)}
+.rev-count-badge{background:rgba(255,255,255,.25);border-radius:16px;padding:2px 8px;font-size:.65rem}
+footer{text-align:center;padding:18px 16px calc(18px + var(--safe-bottom));color:var(--muted);font-size:.68rem;border-top:1px solid var(--border)}
+footer a{color:var(--pk5);text-decoration:none}
+#springCanvas{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.6}
+
+/* ===== STRONG LAYOUT REDESIGN ===== */
+:root{
+  --bg:#f3f6fb;
+  --text:#171d2d;
+  --text2:#35445d;
+  --muted:#77869d;
+  --accent:#7b2d8b;
+  --accent-light:#f5eafa;
+  --gold:#ffd978;
+  --border:rgba(42,65,100,.10);
+  --border2:rgba(42,65,100,.16);
+  --shadow:0 18px 50px rgba(23,39,68,.10);
+  --grad:linear-gradient(135deg,#8e3aa2 0%,#64257e 100%);
+}
+
+html{background:#f5f3f7}
+body{
+  background:
+    radial-gradient(circle at 50% -5%,rgba(130,183,230,.22),transparent 32%),
+    radial-gradient(circle at 0% 45%,rgba(190,218,244,.18),transparent 28%),
+    #f3f6fb;
+}
+
+/* top ticker */
+.ticker-wrap{
+  height:30px;
+  background:#17263d;
+  box-shadow:0 4px 18px rgba(15,35,60,.18);
+}
+.ti{font-size:.59rem;color:rgba(255,255,255,.78)}
+.twin{color:#fff}
+.tprize{color:#dba3e8}
+.tdot{background:#d88bec;box-shadow:0 0 9px #d88bec}
+
+/* navigation becomes floating */
+nav{
+  top:30px;
+  width:calc(100% - 20px);
+  max-width:980px;
+  margin:9px auto 0;
+  border:1px solid rgba(55,25,65,.08);
+  border-radius:18px;
+  padding:10px 13px;
+  background:rgba(255,255,255,.86);
+  backdrop-filter:blur(24px);
+  box-shadow:0 10px 35px rgba(35,15,45,.08);
+}
+.logo{
+  font-size:.78rem;
+  padding-left:3px;
+}
+.nav-links{gap:5px}
+.nl{
+  border-radius:12px;
+  padding:7px 11px;
+  transition:.2s;
+}
+.nl.active{
+  background:#eaf1fa;
+  color:#56306f;
+  border-color:#d5dfed;
+}
+
+/* hero becomes a large premium panel */
+.hero{
+  max-width:980px;
+  min-height:330px;
+  margin:18px auto 0;
+  padding:42px 30px 34px;
+  border-radius:32px;
+  overflow:hidden;
+  background:
+    radial-gradient(circle at 8% 55%,rgba(255,255,255,.22),transparent 23%),
+    radial-gradient(circle at 93% 15%,rgba(255,255,255,.16),transparent 25%),
+    linear-gradient(135deg,#182c49 0%,#3f356f 48%,#853b91 100%);
+  box-shadow:0 25px 70px rgba(70,22,82,.20);
+  color:#fff;
+}
+.hero:before{
+  content:"";
+  position:absolute;
+  width:330px;height:330px;
+  right:-130px;bottom:-170px;
+  border:1px solid rgba(255,255,255,.13);
+  border-radius:50%;
+  box-shadow:0 0 0 50px rgba(255,255,255,.025),0 0 0 100px rgba(255,255,255,.02);
+}
+.hero .logo-side{
+  flex:0 0 115px;
+  position:relative;
+  z-index:2;
+}
+.hero .logo-side .box-icon{
+  font-size:5rem;
+  filter:drop-shadow(0 15px 20px rgba(20,0,25,.28));
+}
+.hero .hero-center{
+  position:relative;
+  z-index:2;
+  max-width:600px;
+}
+.badge{
+  background:rgba(255,255,255,.13);
+  border:1px solid rgba(255,255,255,.22);
+  color:#fff;
+  box-shadow:none;
+}
+.hero h1{
+  color:#fff;
+  font-size:1.65rem;
+  letter-spacing:-.045em;
+}
+.gr{
+  background:linear-gradient(90deg,#fff,#f2baff);
+  -webkit-background-clip:text;
+  background-clip:text;
+}
+.hero-sub{
+  color:rgba(255,255,255,.76);
+  font-size:.84rem;
+}
+
+/* form overlaps hero slightly */
+.form-sec{
+  max-width:760px;
+  margin:-42px auto 0;
+  position:relative;
+  z-index:10;
+  padding:0 14px 30px;
+}
+.form-card{
+  border:1px solid rgba(50,25,60,.09);
+  border-radius:25px;
+  padding:22px 20px 20px;
+  background:rgba(255,255,255,.96);
+  box-shadow:0 20px 55px rgba(35,15,45,.13);
+}
+.ft{font-size:.9rem}
+input,select{
+  background:#f7f9fc;
+  border-color:#e4dce7;
+}
+.btn-sub{
+  border-radius:14px;
+  padding:16px;
+  background:linear-gradient(135deg,#a92ac2,#77228e);
+}
+
+/* prizes becomes visual showcase */
+.prizes-sec{
+  max-width:980px;
+  margin:auto;
+  padding:35px 14px 38px;
+}
+.sl{font-size:1.15rem}
+.ss{margin-bottom:22px}
+.prizes-grid{
+  max-width:760px;
+}
+.prize-col{
+  border-radius:25px;
+  padding:20px 15px;
+  background:rgba(255,255,255,.9);
+  border:1px solid rgba(50,25,60,.08);
+  box-shadow:0 15px 45px rgba(35,15,45,.075);
+}
+.prize-col-head{
+  display:grid;
+  grid-template-columns:60px 1fr;
+  column-gap:12px;
+  align-items:center;
+  text-align:left;
+  padding-bottom:16px;
+}
+.prize-col-icon{
+  grid-row:1/4;
+  font-size:2.7rem;
+  width:60px;height:60px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:18px;
+  background:#edf2fa;
+}
+.prize-col-title{font-size:.82rem}
+.pcol-badge{margin-top:5px}
+.chip-list{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+}
+.chip{
+  min-width:0;
+  border-radius:14px;
+  padding:11px 10px;
+  background:#f7f9fc;
+  border:1px solid #eee6f0;
+}
+.chn{font-size:.72rem}
+.chv{font-size:.60rem}
+.chi{font-size:1.25rem}
+.chip-tag{font-size:.52rem}
+.chip-prob{font-size:.51rem}
+
+/* reviews gets separated into a soft section */
+.rev-preview{
+  max-width:980px;
+  margin:0 auto;
+  padding:30px 14px 10px;
+  border-top:1px solid rgba(50,25,60,.07);
+}
+.rev-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+  max-width:760px;
+  margin:18px auto 0;
+}
+.rc{
+  background:#fff;
+  border:1px solid rgba(50,25,60,.08);
+  border-radius:18px;
+  box-shadow:0 10px 30px rgba(35,15,45,.055);
+}
+.rev-cta{
+  max-width:980px;
+  margin:auto;
+  padding:18px 16px 45px;
+}
+.btn-all-rev{border-radius:14px}
+
+/* footer */
+footer{
+  background:#17263d;
+  color:rgba(255,255,255,.55);
+  border:0;
+}
+footer a{color:#d9b8ee}
+
+/* desktop */
+@media(min-width:801px){
+  .hero{
+    flex-wrap:nowrap;
+  }
+  .form-card{
+    display:block;
+  }
+}
+
+/* mobile */
+@media(max-width:700px){
+  nav{
+    width:calc(100% - 12px);
+    margin-top:6px;
+    border-radius:15px;
+  }
+  .hero{
+    margin:12px 7px 0;
+    min-height:310px;
+    padding:34px 16px 90px;
+    border-radius:27px;
+  }
+  .hero .logo-side{
+    flex:0 0 62px;
+  }
+  .hero .logo-side .box-icon{font-size:3.1rem}
+  .hero h1{font-size:1.34rem}
+  .hero-sub{font-size:.78rem}
+  .form-sec{margin:-55px auto 0}
+  .form-card{padding:20px 14px 18px}
+  .chip-list{grid-template-columns:1fr}
+  .rev-grid{grid-template-columns:1fr}
+}
+@media(max-width:400px){
+  .hero{padding-top:28px}
+  .hero .logo-side{display:none}
+  .hero h1{font-size:1.28rem}
+  .nav-links{max-width:235px}
+  .nl{padding:7px 8px;font-size:.62rem}
+}
+
+
+/* Новогоднее оформление */
+#springCanvas{opacity:.72}
+.hero .logo-side .box-icon{filter:drop-shadow(0 10px 18px rgba(8,20,45,.28))}
+.badge-pin{background:#edf3fb;color:#56306f;border-color:#d5dfed}
+.tjackpot-badge{background:linear-gradient(135deg,#f5d98d,#c18b35);color:#392746}
+\n</style>
+</head>
+<body>
+<canvas id="springCanvas"></canvas>
+<div class="ticker-wrap"><div class="ticker" id="ticker"></div></div>
+<nav>
+  <div class="logo">🎄 Адвент-календарь <span>· ВБ</span></div>
+  <div class="nav-links">
+    <a href="index.html" class="nl active">Главная</a>
+    <a href="pinyatta.html" class="nl">Адвент-календарь</a>
+    <a href="reviews.html" class="nl"></a>
+  </div>
+</nav>
+<section class="hero">
+  <div class="logo-side">
+    <div class="box-icon">🎁</div>
+  </div>
+  <div class="hero-center">
+    <div class="badge">🎄 Адвент-календарь ВБ</div>
+    <h1> Открой свой <span class="gr">адвент-календарь</span><br></h1>
+    <p class="hero-sub">Испытай удачу и получи возможность забрать крутые подарки: iPhone, MacBook, Apple Watch, PlayStation и многое другое!</p>
+  </div>
+  <div class="logo-side">
+    <div class="box-icon">📦</div>
+  </div>
+</section>
+<section class="form-sec">
+  <div class="form-card">
+    <div class="ft">🎁 Участвуй</div>
+    <div class="fs">Заполни данные</div>
+    <div id="formWrap">
+      <div class="fg"><label>Ваше имя</label><input type="text" id="fname" placeholder="Иван Иванов" autocomplete="name" inputmode="text"></div>
+      <div class="fg"><label>Страна</label>
+        <select id="fcountry"><option value="">Выберите страну</option><option>Россия</option><option>Беларусь</option><option>Казахстан</option><option>Германия</option><option>США</option><option>Другая</option></select>
+      </div>
+      <div class="fg"><label>Откуда узнали?</label>
+        <select id="fsource"><option value="">Выберите источник</option><option>TikTok</option><option>ВКонтакте</option><option>Telegram</option><option>YouTube</option><option>От друзей</option><option>Другое</option></select>
+      </div>
+      <button class="btn-sub" onclick="submitForm()">🎁 Получить адвент-календарь!</button>
+    </div>
+    <div class="succ" id="successMsg">
+      <span class="se">🎉</span>
+      <h3>Отлично, <span id="sName"></span>!</h3>
+      <p>Готово! Переходи дальше и попробуй выиграть 🎁 </p>
+      <div class="choice-row">
+        <a href="pinyatta.html" class="choice-btn">
+          <span class="ci">🎁</span>К адвент-календарю
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="prizes-sec">
+  <div class="sl">🎁 Что может выпасть в адвент-календаре?</div>
+  <p class="ss">Внутри могут оказаться ценные подарки и приятные сюрпризы. Попробуй удачу!</p>
+  <div class="prizes-grid">
+    <div class="prize-col">
+      <div class="prize-col-head">
+        <div class="prize-col-icon">🎄</div>
+        <div class="prize-col-title">Подарки внутри адвент-календаря</div>
+        <div class="prize-col-sub">Среди возможных подарков — техника и сюрпризы ВБ</div>
+        <span class="pcol-badge badge-pin">✨ Возможные подарки</span>
+      </div>
+      <div class="chip-list">
+        <div class="chip"><div class="chi">📱</div><div class="chip-info"><div class="chn">iPhone 18 Pro </div><div class="chv">Флагман Apple</div></div><span class="chip-prob" style="color:#d32f2f;">0.00000546%</span><span class="chip-tag tag-prize" style="background:linear-gradient(135deg,#ff6f00,#ff8f00);">🔥 Джекпот</span></div>
+        <div class="chip"><div class="chi">📱</div><div class="chip-info"><div class="chn">iPhone DUO</div><div class="chv">Флагман Apple</div></div><span class="chip-prob" style="color:#d32f2f;">0.00000546%</span><span class="chip-tag tag-prize" style="background:linear-gradient(135deg,#ff6f00,#ff8f00);">🔥 Джекпот</span></div>
+        <div class="chip"><div class="chi">💻</div><div class="chip-info"><div class="chn">MacBook Air M4</div><div class="chv">Мощный ноутбук</div></div><span class="chip-prob" style="color:#d32f2f;">0.00000321%</span><span class="chip-tag tag-prize" style="background:linear-gradient(135deg,#ff6f00,#ff8f00);">🔥 Супер-редкий</span></div>
+        <div class="chip"><div class="chi">⌚</div><div class="chip-info"><div class="chn">Apple Watch Ultra</div><div class="chv">Смарт-часы</div></div><span class="chip-prob" style="color:#d32f2f;">0.00000789%</span><span class="chip-tag tag-prize" style="background:linear-gradient(135deg,#ff6f00,#ff8f00);">🔥 Супер-редкий</span></div>
+        <div class="chip"><div class="chi">🎮</div><div class="chip-info"><div class="chn">PlayStation 5</div><div class="chv">Игровая консоль</div></div><span class="chip-prob" style="color:#d32f2f;">0.00000456%</span><span class="chip-tag tag-prize" style="background:linear-gradient(135deg,#ff6f00,#ff8f00);">🔥 Супер-редкий</span></div>
+        <div class="chip"><div class="chi">🎧</div><div class="chip-info"><div class="chn">AirPods Pro 2</div><div class="chv">Наушники Apple</div></div><span class="chip-prob" style="color:#d32f2f;">0.00000999%</span><span class="chip-tag tag-prize" style="background:linear-gradient(135deg,#ff6f00,#ff8f00);">🔥 Редкий</span></div>
+        <div class="chip"><div class="chi">🛍️</div><div class="chip-info"><div class="chn">ВБ купон 5 000 ₽</div><div class="chv">На Wildberries</div></div><span class="chip-prob" style="color:#d32f2f;">0.000015%</span><span class="chip-tag tag-prize" style="background:linear-gradient(135deg,#ff6f00,#ff8f00);">🔥 Редкий</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="rev-preview">
+  <div class="sl">💬 Отзывы участников</div>
+  <p class="ss">Отзывы о новогодних сюрпризах</p>
+  <div class="rev-grid" id="revGrid"></div>
+</section>
+<div class="rev-cta">
+  <a href="reviews.html" class="btn-all-rev"> <span class="rev-count-badge"></span></a>
+</div>
+<footer><p>© 2026 Адвент-календарь · ВБ · <a href="prize.html">Условия получения</a></p></footer>
+<script>
+const TICKER_POOL = [
+  {n:'Носки с утками',      i:'🧦', weight:0, jackpot:false},
+  {n:'Кружка «Утка ВБ»',    i:'☕', weight:0, jackpot:false},
+  {n:'Полотенце с уткой',   i:'🏖️', weight:0, jackpot:false},
+  {n:'Блокнот «Утки»',      i:'🔖', weight:0, jackpot:false},
+  {n:'Мыло ручной работы',  i:'🛁', weight:0, jackpot:false},
+  {n:'Шоппер «Утка»',       i:'🎒', weight:0, jackpot:false},
+  {n:'ВБ купон 5 000 ₽',    i:'🛍️', weight:15,  jackpot:false},
+  {n:'AirPods Pro 2',       i:'🎧', weight:10,  jackpot:false},
+  {n:'Apple Watch Ultra',   i:'⌚', weight:8,   jackpot:false},
+  {n:'PlayStation 5',       i:'🎮', weight:5,   jackpot:false},
+  {n:'MacBook Air M4',      i:'💻', weight:3,   jackpot:true,  label:'🔥 ДЖЕКПОТ!'},
+  {n:'iPhone 17 Pro Max (оранжевый)', i:'📱', weight:1,   jackpot:true,  label:'🔥 ДЖЕКПОТ!'},
+  {n:'iPhone 17 Pro',       i:'📱', weight:1,   jackpot:true,  label:'🔥 ДЖЕКПОТ!'},
+];
+const _WEIGHTED = [];
+TICKER_POOL.forEach(p => { for(let i=0; i<p.weight; i++) _WEIGHTED.push(p); });
+const _NAMES = ['Анна','Дмитрий','Ольга','Иван','Татьяна','Сергей','Наталья','Михаил','Екатерина','Андрей','Юлия','Алексей','Виктория','Светлана','Руслан','Кирилл','Мария','Роман','Полина','Артём','Ксения','Вадим','Алина','Олег','Нина'];
+function getRandomName(){ const stored = localStorage.getItem('userName'); if(stored && Math.random() < 0.3) return stored.split(' ')[0]; return _NAMES[Math.floor(Math.random() * _NAMES.length)]; }
+function getRandomPrize(){ return _WEIGHTED[Math.floor(Math.random() * _WEIGHTED.length)]; }
+function buildTickerItem(prize, name){
+  const el = document.createElement('div'); el.className = 'ti' + (prize.jackpot ? ' ti-jackpot' : '');
+  const dot = `<span class="tdot"></span>`;
+  if(prize.jackpot){ el.innerHTML = dot + `<span class="tjackpot-badge">${prize.label}</span><span class="twin">${name}</span>&nbsp;в адвент-календаре:&nbsp;<span class="tprize tprize-jackpot">${prize.i} ${prize.n}</span>`; }
+  else { el.innerHTML = dot + `<span class="twin">${name}</span>&nbsp;возможный подарок:&nbsp;<span class="tprize">${prize.i} ${prize.n}</span>`; }
+  return el;
+}
+function initTicker(){
+  const tk = document.getElementById('ticker'); if(!tk) return;
+  const items = []; for(let i=0; i<60; i++){ const p=getRandomPrize(); const n=getRandomName(); items.push(buildTickerItem(p,n)); }
+  [...items,...items].forEach(el => tk.appendChild(el));
+  setInterval(() => { const p=getRandomPrize(); const n=getRandomName(); const el=buildTickerItem(p,n); const mid=Math.floor(tk.children.length/2); tk.insertBefore(el, tk.children[mid]); while(tk.children.length > 120) tk.removeChild(tk.lastChild); }, 4000 + Math.random()*2000);
+}
+initTicker();
+function submitForm(){
+  const name = document.getElementById('fname').value.trim();
+  const country = document.getElementById('fcountry').value;
+  const source = document.getElementById('fsource').value;
+  if(!name || !country || !source){ if(!name) document.getElementById('fname').style.borderColor = 'rgba(120,30,180,.5)'; if(!country) document.getElementById('fcountry').style.borderColor = 'rgba(120,30,180,.5)'; if(!source) document.getElementById('fsource').style.borderColor = 'rgba(120,30,180,.5)'; return; }
+  localStorage.setItem('userName', name); localStorage.setItem('userCountry', country);
+  document.getElementById('formWrap').style.display = 'none'; document.getElementById('successMsg').style.display = 'block'; document.getElementById('sName').textContent = name.split(' ')[0];
+}
+const DUCK_REVIEWS = [
+  {name:"Дмитрий Новиков", city:"СПб", ago:"4 дня назад", badge:"🎄 Новогодний Secret Box", text:"Участвовал в новогодней активности — очень праздничная атмосфера!"},
+  {name:"Михаил Захаров", city:"Екб", ago:"5 дней назад", badge:"🎁 Новогодний сюрприз", text:"Понравилось оформление, сразу появилось новогоднее настроение!"},
+  {name:"Алина Смирнова", city:"Москва", ago:"3 дня назад", badge:"🎄 Адвент-календарь ВБ", text:"Очень хочу найти главный новогодний подарок!"},
+  {name:"Игорь Морозов", city:"Казань", ago:"1 неделю назад", badge:"🎁 Праздничная коробка", text:"Классная идея для новогоднего сюрприза!"}
+];
+const grid = document.getElementById('revGrid');
+DUCK_REVIEWS.forEach(r => { const div = document.createElement('div'); div.className='rc'; div.innerHTML = `<div class="rstar">★★★★★</div><div class="rname">${r.name}</div><div class="rmeta">${r.city} · ${r.ago}</div><div class="rbadge">${r.badge}</div><p class="rtext">${r.text}</p>`; grid.appendChild(div); });
+(function(){const C=document.getElementById('springCanvas');if(!C)return;const ctx=C.getContext('2d');let W,H;function resize(){W=C.width=window.innerWidth;H=C.height=window.innerHeight;}resize();window.addEventListener('resize',resize);const PC=['#ffffff','#dcecff','#f2e6ff','#c6dcf5'];const petals=Array.from({length:34},()=>({x:Math.random()*W,y:-Math.random()*H,r:2.5+Math.random()*3.5,sy:.35+Math.random()*.6,sx:(Math.random()-.5)*.3,rot:Math.random()*360,rs:(Math.random()-.5)*1.8,color:PC[Math.floor(Math.random()*PC.length)],op:.28+Math.random()*.35,w:Math.random()*Math.PI*2,ws:.4+Math.random()*.5}));let t=0;function frame(){ctx.clearRect(0,0,W,H);t+=.016;petals.forEach(p=>{p.y+=p.sy;p.x+=Math.sin(t*p.ws+p.w)*.4+p.sx;p.rot+=p.rs;if(p.y>H+20){p.y=-20;p.x=Math.random()*W;}ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot*Math.PI/180);ctx.globalAlpha=p.op;ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(0,0,p.r,0,Math.PI*2);ctx.fill();ctx.restore();});requestAnimationFrame(frame);}frame();})();
+</script>
+</body>
+</html>
